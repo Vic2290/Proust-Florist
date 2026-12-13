@@ -1,0 +1,111 @@
+/* ===== 色彩與字體設定（改這裡就能換整站風格）===== */
+:root {
+  --brand: #4b80a1;        /* 主色：玫瑰粉 */
+  --brand-dark: #2d4c5f;
+  --soft: #f1f6fb;         /* 淺底色 */
+  --ink: #37363c;          /* 文字色 */
+  --leaf: #5c8f4e;         /* 輔助色：葉綠 */
+}
+
+body {
+  font-family: "Noto Sans TC", sans-serif;
+  color: var(--ink);
+  padding-top: 64px;       /* 避免內容被固定的導覽列蓋住 */
+}
+
+h1, h2, .brand {
+  font-family: "Noto Serif TC", serif;
+  font-weight: 700;
+}
+
+html { scroll-behavior: smooth; }
+section { scroll-margin-top: 64px; }
+
+/* ===== 導覽列 ===== */
+.brand { color: var(--brand) !important; font-size: 1.4rem; }
+.nav-link { color: var(--ink); }
+.nav-link:hover { color: var(--brand); }
+
+/* ===== 按鈕 ===== */
+.btn-brand {
+  background: var(--brand);
+  color: #fff;
+  border: none;
+}
+.btn-brand:hover, .btn-brand:focus { background: var(--brand-dark); color: #fff; }
+
+/* ===== Hero 主視覺 ===== */
+.hero {
+  min-height: 85vh;
+  background: linear-gradient(90deg, rgba(255,255,255,.92) 0%, rgba(255,255,255,.6) 55%, rgba(255,255,255,0) 100%),
+              url("../images/hero.jpg") center / cover no-repeat;
+}
+
+/* ===== 區塊共用 ===== */
+.section { padding: 80px 0; }
+.bg-soft { background: var(--soft); }
+.eyebrow {
+  color: var(--leaf);
+  letter-spacing: .15em;
+  text-transform: uppercase;
+  font-size: .85rem;
+  font-weight: 500;
+  margin-bottom: .5rem;
+}
+.section-title { margin-bottom: 1rem; }
+.feature-icon { font-size: 2rem; color: var(--brand); }
+
+/* ===== 商品卡片：滑過浮起（CSS 動畫）===== */
+.product-card {
+  border: none;
+  border-radius: 1rem;
+  overflow: hidden;
+  transition: transform .3s ease, box-shadow .3s ease;
+}
+.product-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 12px 24px rgba(196, 90, 120, .15);
+}
+.price { font-weight: 700; color: var(--brand); }
+
+/* 商品圖統一尺寸 */
+.product-card .card-img-top {
+  aspect-ratio: 4 / 3;   /* 統一成 4:3 的比例 */
+  object-fit: cover;     /* 依比例填滿，多出來的地方裁掉，不會變形 */
+  object-position: center; /* 從中間裁切 */
+}
+
+/* 輪播圖統一尺寸 */
+#shopCarousel .carousel-item img {
+  aspect-ratio: 2 / 1;    /* 統一成 2:1 的橫幅比例 */
+  object-fit: cover;      /* 等比例填滿，多出來的地方裁掉，不會變形 */
+  object-position: center;
+}
+
+/* ===== 輪播文字 ===== */
+.carousel-caption p {
+  display: inline-block;
+  background: rgba(0,0,0,.45);
+  padding: .3rem 1rem;
+  border-radius: 2rem;
+}
+
+/* ===== 門市資訊 ===== */
+.info-list li { margin-bottom: .75rem; }
+.info-list i { color: var(--brand); margin-right: .5rem; }
+.social { font-size: 1.6rem; color: var(--ink); }
+.social:hover { color: var(--brand); }
+
+footer { background: var(--ink); color: #f1e6e9; }
+
+/* ===== RWD：手機版調整 ===== */
+@media (max-width: 767.98px) {
+  .section { padding: 56px 0; }
+  .hero {
+    min-height: 70vh;
+    background: linear-gradient(rgba(255,255,255,.85), rgba(255,255,255,.85)),
+                url("../images/hero.jpg") center / cover no-repeat;
+    text-align: center;
+  }
+  .hero h1 { font-size: 2rem; }
+}

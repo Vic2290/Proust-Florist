@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <!-- RWD 必備：讓手機依螢幕寬度顯示 -->
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Proust Florist｜手作花束・盆栽・婚禮花藝</title>
+  <meta name="description" content="Proust Florist是一間位於城市角落的手作花店，提供客製花束、療癒盆栽、乾燥花與婚禮花藝，支援線上預訂。">
+
+  <!-- ===== Google Analytics（GA4）=====
+       1. 到 analytics.google.com 建立資源 → 取得「評估 ID」（G-XXXXXXXXXX）
+       2. 把下面兩處 G-XXXXXXXXXX 換成你的 ID -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-XXXXXXXXXX');
+  </script>
+
+  <!-- ===== Microsoft Clarity =====
+       1. 到 clarity.microsoft.com 新增專案 → 取得專案 ID
+       2. 把下面的 YOUR_CLARITY_ID 換成你的 ID -->
+  <script type="text/javascript">
+    (function(c,l,a,r,i,t,y){
+      c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+      t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+      y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "YOUR_CLARITY_ID");
+  </script>
+
+  <!-- Bootstrap 5 CSS + Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <!-- 字體：Noto Serif TC（標題）＋ Noto Sans TC（內文） -->
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@500;700&display=swap" rel="stylesheet">
+  <!-- 自訂樣式（外連 CSS） -->
+  <link href="css/style.css" rel="stylesheet">
+</head>
+<body>
+
+  <!-- ===== 導覽列 Navbar：手機版自動變漢堡選單 ===== -->
+  <nav class="navbar navbar-expand-lg fixed-top bg-white shadow-sm">
+    <div class="container">
+      <a class="navbar-brand brand" href="#top"><i class="bi bi-flower1"></i> Proust Florist</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="切換選單">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="mainNav">
+        <ul class="navbar-nav ms-auto align-items-lg-center">
+          <li class="nav-item"><a class="nav-link" href="#about">品牌故事</a></li>
+          <li class="nav-item"><a class="nav-link" href="#products">商品</a></li>
+          <li class="nav-item"><a class="nav-link" href="#gallery">店內一隅</a></li>
+          <li class="nav-item"><a class="nav-link" href="#faq">常見問題</a></li>
+          <li class="nav-item"><a class="nav-link" href="#contact">門市資訊</a></li>
+          <li class="nav-item ms-lg-2">
+            <a class="btn btn-brand" href="#order" onclick="track('click_order_nav')">線上預訂</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ===== 首頁主視覺 Hero ===== -->
+  <header id="top" class="hero d-flex align-items-center">
+    <div class="container">
+      <div class="row">
+        <div class="col-12 col-md-8 col-lg-6">
+          <p class="eyebrow">Proust Florist</p>
+          <h1 class="display-5 mb-3">把日常，<br>過成一束花的樣子</h1>
+          <p class="lead mb-4">每天清晨進花，手工包裝。<br>送給重要的人，也送給認真生活的自己。</p>
+          <a href="#products" class="btn btn-brand btn-lg me-2 mb-2" onclick="track('click_hero_products')">看看花束</a>
+          <a href="#order" class="btn btn-outline-dark btn-lg mb-2" onclick="track('click_hero_order')">立即預訂</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===== 品牌故事 ===== -->
+  <section id="about" class="section">
+    <div class="container">
+      <div class="row align-items-center g-5">
+        <div class="col-12 col-md-6">
+          <img src="images/about.jpg" class="img-fluid rounded-4" alt="花藝師正在整理花材">
+        </div>
+        <div class="col-12 col-md-6">
+          <p class="eyebrow">Our Story</p>
+          <h2 class="section-title">一間只有十坪的小花店</h2>
+          <p>Proust Florist成立於 2024 年，是兩位喜歡花的朋友在巷弄裡開的小店。我們相信花不只屬於節日，平凡的星期二也值得被好好對待。</p>
+          <p>店裡的花材每天由產地直送，依季節調整品項，盡量選用在地小農的花，減少運送距離。</p>
+          <!-- 三個特色：手機一欄、平板以上三欄 -->
+          <div class="row text-center mt-4 g-3">
+            <div class="col-12 col-sm-4">
+              <i class="bi bi-sun feature-icon"></i>
+              <h3 class="h6 mt-2">每日鮮花</h3>
+            </div>
+            <div class="col-12 col-sm-4">
+              <i class="bi bi-scissors feature-icon"></i>
+              <h3 class="h6 mt-2">手工包裝</h3>
+            </div>
+            <div class="col-12 col-sm-4">
+              <i class="bi bi-truck feature-icon"></i>
+              <h3 class="h6 mt-2">市區當日配送</h3>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 商品卡片 Card + Grid（RWD 重點：手機 1 欄、平板 2 欄、電腦 3 欄）===== -->
+  <section id="products" class="section bg-soft">
+    <div class="container">
+      <div class="text-center mb-5">
+        <p class="eyebrow">Products</p>
+        <h2 class="section-title">本季推薦</h2>
+      </div>
+      <div class="row g-4">
+
+        <div class="col-12 col-md-6 col-lg-4">
+          <div class="card h-100 product-card">
+            <img src="images/bouquet.jpg" class="card-img-top" alt="粉色系手綁花束">
+            <div class="card-body">
+              <span class="badge text-bg-light mb-2">人氣第一</span>
+              <h3 class="card-title h5">粉霧玫瑰花束</h3>
+              <p class="card-text">粉色玫瑰搭配尤加利葉，適合生日、紀念日。</p>
+            </div>
+            <div class="card-footer bg-transparent border-0 d-flex justify-content-between align-items-center">
+              <span class="price">NT$ 1,280 起</span>
+              <button class="btn btn-sm btn-brand" data-bs-toggle="modal" data-bs-target="#productModal" data-name="粉霧玫瑰花束" data-img="images/bouquet.svg" data-desc="以 9 朵粉色玫瑰為主，搭配尤加利葉與滿天星，附手寫卡片。可選 S / M / L 三種尺寸。" onclick="track('view_product', '粉霧玫瑰花束')">查看</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-12 col-md-6 col-lg-4">
+          <div class="card h-100 product-card">
+            <img src="images/pot.jpg" class="card-img-top" alt="小型綠色盆栽">
+            <div class="card-body">
+              <h3 class="card-title h5">療癒桌上盆栽</h3>
+              <p class="card-text">好照顧的小型觀葉植物，辦公桌的綠色角落。</p>
+            </div>
+            <div class="card-footer bg-transparent border-0 d-flex justify-content-between align-items-center">
+              <span class="price">NT$ 480 起</span>
+              <button class="btn btn-sm btn-brand" data-bs-toggle="modal" data-bs-target="#productModal" data-name="療癒桌上盆栽" data-img="images/pot.svg" data-desc="品種依季節更換，附陶瓷盆與照顧小卡，一週澆水一次即可。" onclick="track('view_product', '療癒桌上盆栽')">查看</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-12 col-md-6 col-lg-4">
+          <div class="card h-100 product-card">
+            <img src="images/wedding.jpg" class="card-img-top" alt="婚禮捧花">
+            <div class="card-body">
+              <h3 class="card-title h5">婚禮花藝</h3>
+              <p class="card-text">新娘捧花、胸花、會場佈置，一對一討論。</p>
+            </div>
+            <div class="card-footer bg-transparent border-0 d-flex justify-content-between align-items-center">
+              <span class="price">需預約報價</span>
+              <button class="btn btn-sm btn-brand" data-bs-toggle="modal" data-bs-target="#productModal" data-name="婚禮花藝" data-img="images/wedding.svg" data-desc="請於婚期前 2 個月預約，我們會安排花藝師與您討論風格與預算。" onclick="track('view_product', '婚禮花藝')">查看</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-12 col-md-6 col-lg-4">
+          <div class="card h-100 product-card">
+            <img src="images/dried.jpg" class="card-img-top" alt="乾燥花束">
+            <div class="card-body">
+              <h3 class="card-title h5">乾燥花束</h3>
+              <p class="card-text">可保存半年以上，適合送給遠方的朋友。</p>
+            </div>
+            <div class="card-footer bg-transparent border-0 d-flex justify-content-between align-items-center">
+              <span class="price">NT$ 880 起</span>
+              <button class="btn btn-sm btn-brand" data-bs-toggle="modal" data-bs-target="#productModal" data-name="乾燥花束" data-img="images/dried.svg" data-desc="使用棉花、兔尾草、星辰花等耐放花材，避免陽光直射可保存更久。" onclick="track('view_product', '乾燥花束')">查看</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-12 col-md-6 col-lg-4">
+          <div class="card h-100 product-card">
+            <img src="images/sub.jpg" class="card-img-top" alt="每月花禮訂閱">
+            <div class="card-body">
+              <span class="badge text-bg-light mb-2">新服務</span>
+              <h3 class="card-title h5">每月花禮訂閱</h3>
+              <p class="card-text">每月一次，把當季的花送到你家。</p>
+            </div>
+            <div class="card-footer bg-transparent border-0 d-flex justify-content-between align-items-center">
+              <span class="price">NT$ 990 / 月</span>
+              <button class="btn btn-sm btn-brand" data-bs-toggle="modal" data-bs-target="#productModal" data-name="每月花禮訂閱" data-img="images/sub.svg" data-desc="每月第一個週六配送，花材由花藝師依季節挑選，可隨時暫停。" onclick="track('view_product', '每月花禮訂閱')">查看</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-12 col-md-6 col-lg-4">
+          <div class="card h-100 product-card">
+            <img src="images/gift.jpg" class="card-img-top" alt="花禮盒">
+            <div class="card-body">
+              <h3 class="card-title h5">花禮盒</h3>
+              <p class="card-text">花朵搭配小點心，開幕、升遷的體面選擇。</p>
+            </div>
+            <div class="card-footer bg-transparent border-0 d-flex justify-content-between align-items-center">
+              <span class="price">NT$ 1,580 起</span>
+              <button class="btn btn-sm btn-brand" data-bs-toggle="modal" data-bs-target="#productModal" data-name="花禮盒" data-img="images/gift.svg" data-desc="方形禮盒內含季節鮮花與手工餅乾，可加購賀卡與緞帶燙字。" onclick="track('view_product', '花禮盒')">查看</button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 商品詳情 Modal（點「查看」跳出）===== -->
+  <div class="modal fade" id="productModal" tabindex="-1" aria-labelledby="productModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2 class="modal-title h5" id="productModalLabel">商品名稱</h2>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="關閉"></button>
+        </div>
+        <div class="modal-body">
+          <img id="modalImg" src="" class="img-fluid rounded-3 mb-3" alt="">
+          <p id="modalDesc" class="mb-0"></p>
+        </div>
+        <div class="modal-footer">
+          <a href="#order" class="btn btn-brand" data-bs-dismiss="modal" onclick="track('click_modal_order')">我要預訂</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== 店內一隅 Carousel 輪播 ===== -->
+  <section id="gallery" class="section">
+    <div class="container">
+      <div class="text-center mb-5">
+        <p class="eyebrow">Gallery</p>
+        <h2 class="section-title">店內一隅</h2>
+      </div>
+      <div id="shopCarousel" class="carousel slide rounded-4 overflow-hidden" data-bs-ride="carousel">
+        <div class="carousel-indicators">
+          <button type="button" data-bs-target="#shopCarousel" data-bs-slide-to="0" class="active" aria-current="true" aria-label="第 1 張"></button>
+          <button type="button" data-bs-target="#shopCarousel" data-bs-slide-to="1" aria-label="第 2 張"></button>
+          <button type="button" data-bs-target="#shopCarousel" data-bs-slide-to="2" aria-label="第 3 張"></button>
+        </div>
+        <div class="carousel-inner">
+          <div class="carousel-item active">
+            <img src="images/shop1.jpg" class="d-block w-100" alt="門口的花桶">
+            <div class="carousel-caption"><p class="mb-0">門口的季節花桶</p></div>
+          </div>
+          <div class="carousel-item">
+            <img src="images/shop2.jpg" class="d-block w-100" alt="綠植區">
+            <div class="carousel-caption"><p class="mb-0">靠窗的綠植區</p></div>
+          </div>
+          <div class="carousel-item">
+            <img src="images/shop3.jpg" class="d-block w-100" alt="包裝工作台">
+            <div class="carousel-caption"><p class="mb-0">每束花都在這張桌子完成</p></div>
+          </div>
+        </div>
+        <button class="carousel-control-prev" type="button" data-bs-target="#shopCarousel" data-bs-slide="prev">
+          <span class="carousel-control-prev-icon" aria-hidden="true"></span><span class="visually-hidden">上一張</span>
+        </button>
+        <button class="carousel-control-next" type="button" data-bs-target="#shopCarousel" data-bs-slide="next">
+          <span class="carousel-control-next-icon" aria-hidden="true"></span><span class="visually-hidden">下一張</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 線上預訂表單 Form ===== -->
+  <section id="order" class="section bg-soft">
+    <div class="container">
+      <div class="row justify-content-center">
+        <div class="col-12 col-lg-8">
+          <div class="text-center mb-4">
+            <p class="eyebrow">Order</p>
+            <h2 class="section-title">線上預訂</h2>
+            <p class="text-muted">送出後我們會在一個工作天內與您聯繫確認。</p>
+          </div>
+          <!-- 進階：可把 action 改成 Google Apps Script 網址，把資料存進 Google Sheet（第 13 週內容） -->
+          <form id="orderForm" class="card p-4 border-0 shadow-sm" novalidate>
+            <div class="row g-3">
+              <div class="col-12 col-md-6">
+                <label for="name" class="form-label">姓名</label>
+                <input type="text" class="form-control" id="name" required>
+                <div class="invalid-feedback">請填寫姓名</div>
+              </div>
+              <div class="col-12 col-md-6">
+                <label for="phone" class="form-label">電話</label>
+                <input type="tel" class="form-control" id="phone" required>
+                <div class="invalid-feedback">請填寫電話</div>
+              </div>
+              <div class="col-12 col-md-6">
+                <label for="product" class="form-label">商品</label>
+                <select class="form-select" id="product" required>
+                  <option value="">請選擇</option>
+                  <option>粉霧玫瑰花束</option>
+                  <option>療癒桌上盆栽</option>
+                  <option>婚禮花藝</option>
+                  <option>乾燥花束</option>
+                  <option>每月花禮訂閱</option>
+                  <option>花禮盒</option>
+                </select>
+                <div class="invalid-feedback">請選擇商品</div>
+              </div>
+              <div class="col-12 col-md-6">
+                <label for="date" class="form-label">取貨／配送日期</label>
+                <input type="date" class="form-control" id="date" required>
+                <div class="invalid-feedback">請選擇日期</div>
+              </div>
+              <div class="col-12">
+                <span class="form-label d-block">取貨方式</span>
+                <div class="form-check form-check-inline">
+                  <input class="form-check-input" type="radio" name="pickup" id="pickup1" checked>
+                  <label class="form-check-label" for="pickup1">門市自取</label>
+                </div>
+                <div class="form-check form-check-inline">
+                  <input class="form-check-input" type="radio" name="pickup" id="pickup2">
+                  <label class="form-check-label" for="pickup2">市區配送（+NT$150）</label>
+                </div>
+              </div>
+              <div class="col-12">
+                <label for="note" class="form-label">卡片內容／備註</label>
+                <textarea class="form-control" id="note" rows="3" placeholder="例如：生日快樂！"></textarea>
+              </div>
+              <div class="col-12 d-grid">
+                <button type="submit" class="btn btn-brand btn-lg">送出預訂</button>
+              </div>
+            </div>
+            <div id="formSuccess" class="alert alert-success mt-3 d-none" role="alert">
+              <i class="bi bi-check-circle"></i> 已收到您的預訂，我們會盡快與您聯繫！
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 常見問題 Accordion ===== -->
+  <section id="faq" class="section">
+    <div class="container">
+      <div class="row justify-content-center">
+        <div class="col-12 col-lg-8">
+          <div class="text-center mb-4">
+            <p class="eyebrow">FAQ</p>
+            <h2 class="section-title">常見問題</h2>
+          </div>
+          <div class="accordion" id="faqList">
+            <div class="accordion-item">
+              <h3 class="accordion-header">
+                <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#q1" aria-expanded="true" aria-controls="q1">需要提前多久預訂？</button>
+              </h3>
+              <div id="q1" class="accordion-collapse collapse show" data-bs-parent="#faqList">
+                <div class="accordion-body">一般花束請提前 2 天，情人節、母親節等節日建議提前 1 週。</div>
+              </div>
+            </div>
+            <div class="accordion-item">
+              <h3 class="accordion-header">
+                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#q2" aria-expanded="false" aria-controls="q2">配送範圍有哪些？</button>
+              </h3>
+              <div id="q2" class="accordion-collapse collapse" data-bs-parent="#faqList">
+                <div class="accordion-body">目前提供市區當日配送，其他地區請來電詢問。</div>
+              </div>
+            </div>
+            <div class="accordion-item">
+              <h3 class="accordion-header">
+                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#q3" aria-expanded="false" aria-controls="q3">鮮花可以放多久？</button>
+              </h3>
+              <div id="q3" class="accordion-collapse collapse" data-bs-parent="#faqList">
+                <div class="accordion-body">每天換水並修剪花莖 1 公分，大約可以維持 5～7 天。</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 門市資訊＋地圖 ===== -->
+  <section id="contact" class="section bg-soft">
+    <div class="container">
+      <div class="row g-4 align-items-center">
+        <div class="col-12 col-md-5">
+          <p class="eyebrow">Visit Us</p>
+          <h2 class="section-title">門市資訊</h2>
+          <ul class="list-unstyled info-list">
+            <li><i class="bi bi-geo-alt"></i> 新竹市東區大學路 1001 號（虛構地址）</li>
+            <li><i class="bi bi-clock"></i> 週二至週日 10:00–19:00（週一公休）</li>
+            <li><i class="bi bi-telephone"></i> 03-123-4567</li>
+            <li><i class="bi bi-envelope"></i> hello@proustflorist.example</li>
+          </ul>
+          <a href="#" class="social me-3" aria-label="Instagram" onclick="track('click_instagram')"><i class="bi bi-instagram"></i></a>
+          <a href="#" class="social me-3" aria-label="Facebook" onclick="track('click_facebook')"><i class="bi bi-facebook"></i></a>
+          <a href="#" class="social" aria-label="LINE" onclick="track('click_line')"><i class="bi bi-line"></i></a>
+        </div>
+        <div class="col-12 col-md-7">
+          <!-- Google 地圖嵌入：ratio 讓地圖在各種螢幕都維持 16:9 -->
+          <div class="ratio ratio-16x9 rounded-4 overflow-hidden">
+            <iframe src="https://www.google.com/maps?q=%E6%96%B0%E7%AB%B9%E5%B8%82%E6%9D%B1%E5%8D%80%E5%A4%A7%E5%AD%B8%E8%B7%AF1001%E8%99%9F&output=embed" title="門市地圖" loading="lazy" style="border:0"></iframe>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="py-4 text-center small">
+    <p class="mb-0">© 2026 Proust Florist｜本網站為課程作業之虛構品牌</p>
+  </footer>
+
+  <!-- Bootstrap JS（Navbar 漢堡選單、Modal、Carousel、Accordion 都需要它） -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
