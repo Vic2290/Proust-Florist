@@ -1,4 +1,4 @@
-# 小日花室 Petite Bloom｜虛構花店網站
+# Proust Florist｜虛構花店網站
 
 期末專題：使用 HTML、CSS 和 Bootstrap 5 製作的響應式花店網站，並埋設 GA4 與 Microsoft Clarity 追蹤碼。
 
