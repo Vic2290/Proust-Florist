@@ -7,49 +7,21 @@
   <title>Proust Florist｜手作花束・盆栽・婚禮花藝</title>
   <meta name="description" content="Proust Florist是一間位於城市角落的手作花店，提供客製花束、療癒盆栽、乾燥花與婚禮花藝，支援線上預訂。">
 
-  <!-- ===== 網站分析設定（只要改這兩行）=====
-       GA_ID：到 analytics.google.com 建立資源後取得的「評估 ID」，格式 G-XXXXXXXXXX
-       CLARITY_ID：到 clarity.microsoft.com 新增專案後取得的專案 ID
-       還沒申請的可以先不改，程式會自動略過，不會出錯 -->
-  <script>
-    var GA_ID = 'G-TQ8QLE0EC1';
-    var CLARITY_ID = 'YOUR_CLARITY_ID';
-  </script>
-
   <!-- ===== Google Analytics（GA4）===== -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-TQ8QLE0EC1"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
-    if (GA_ID.indexOf('XXXX') === -1) {
-      var gaScript = document.createElement('script');
-      gaScript.async = true;
-      gaScript.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA_ID;
-      document.head.appendChild(gaScript);
-      gtag('js', new Date());
-      gtag('config', GA_ID);
-    }
-  </script>
-
-  <!-- ===== Microsoft Clarity ===== -->
-  <script>
-    if (CLARITY_ID !== 'YOUR_CLARITY_ID') {
-      (function(c,l,a,r,i,t,y){
-        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
-        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
-        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
-      })(window, document, "clarity", "script", CLARITY_ID);
-    }
+    gtag('js', new Date());
+    gtag('config', 'G-TQ8QLE0EC1');
   </script>
 
   <!-- ===== 事件追蹤 track()：頁面上的 onclick="track('...')" 會呼叫它 =====
-       同時送到 GA4（事件名稱＋商品名稱）和 Clarity（自訂事件） -->
+       送到 GA4（事件名稱＋商品名稱） -->
   <script>
     function track(eventName, label) {
       var params = label ? { item_name: label } : {};
       gtag('event', eventName, params);
-      if (typeof window.clarity === 'function') {
-        window.clarity('event', eventName);
-      }
     }
   </script>
 
