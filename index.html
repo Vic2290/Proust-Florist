@@ -23,6 +23,18 @@
       var params = label ? { item_name: label } : {};
       gtag('event', eventName, params);
     }
+
+    // 商品視窗的「我要預訂」：先關閉視窗，關好之後再捲到預訂表單，並自動選好剛剛看的商品
+    function goToOrder(event) {
+      event.preventDefault();
+      var modalEl = document.getElementById('productModal');
+      var productName = document.getElementById('productModalLabel').textContent;
+      modalEl.addEventListener('hidden.bs.modal', function () {
+        document.getElementById('product').value = productName;
+        document.getElementById('order').scrollIntoView({ behavior: 'smooth' });
+      }, { once: true });
+      bootstrap.Modal.getInstance(modalEl).hide();
+    }
   </script>
 
   <!-- Bootstrap 5 CSS + Bootstrap Icons -->
@@ -216,7 +228,7 @@
           <p id="modalDesc" class="mb-0"></p>
         </div>
         <div class="modal-footer">
-          <a href="#order" class="btn btn-brand" data-bs-dismiss="modal" onclick="track('click_modal_order')">我要預訂</a>
+          <a href="#order" class="btn btn-brand" onclick="track('click_modal_order'); goToOrder(event)">我要預訂</a>
         </div>
       </div>
     </div>
